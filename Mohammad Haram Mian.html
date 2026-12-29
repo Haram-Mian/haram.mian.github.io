@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Mohammad Haram Mian</title>
+<meta name="claude:search" content="Personal portfolio website for an aerospace engineering graduate. Opens on a yellow wind tunnel picture with live airflow around a wing section that visitors can tilt, then covers engineering projects, Formula Student, skills, education and contact details, with marked spaces for images.">
+<meta name="description" content="Aerospace engineer working on wind tunnels, aerodynamics, CFD and thrust vectoring. MSc student at Queen Mary University of London.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+/* Flow-vis yellow (the paint sprayed on race cars to show airflow) + ink + white, blue for links */
+:root{color-scheme:light dark;--vis:#e6ec2f;--on:#15171a;--bg:light-dark(#fff,#17191c);--ink:light-dark(#15171a,#f1f2ee);--soft:light-dark(#555b61,#b0b5b8);--line:light-dark(#d5d8d6,#3a3e42);--slot:light-dark(#eceeeb,#24272b);--link:light-dark(#1f3fd0,#a9b8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1200px;margin:auto}
+h1,h2,h3{line-height:1.08;margin:0;font-stretch:118%;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:66ch}a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+button{font:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--vis);color:var(--on);--link:#15171a}
+.hero nav{display:flex;flex-wrap:wrap;gap:0 26px;padding:12px max(5vw,20px)}
+.hero nav a{color:var(--on);text-decoration:none;font-weight:600;line-height:44px}
+.hero nav a:hover{text-decoration:underline}
+.intro{padding:clamp(20px,4vw,52px) max(5vw,20px) 28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.intro h1{font-size:clamp(38px,6.4vw,78px);line-height:.98;font-weight:800}
+.intro p{font-size:18px;line-height:1.5;margin:0}
+.intro p+p{margin-top:.7em;font-weight:650}
+#flow{display:block;width:100%;height:clamp(250px,36vw,470px)}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center;padding:0 max(5vw,20px) 20px;font-size:15px}
+.ctl label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-weight:600}
+.ctl input{width:190px;height:44px;accent-color:#15171a}
+.ctl output{font-variant-numeric:tabular-nums}
+.ctl button{min-height:44px;padding:0 18px;background:none;border:2px solid var(--on);color:var(--on);font-weight:600}
+.ctl button:hover{background:var(--on);color:var(--vis)}
+.ctl small{font-size:14px;flex-basis:100%}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="top">
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#formula-student">Formula Student</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+  <div class="intro">
+    <h1>Mohammad Haram Mian</h1>
+    <div><p>Aerospace engineer working on wind tunnels, aerodynamics, CFD and thrust vectoring. Currently an MSc student at Queen Mary University of London.</p><p>Looking for a graduate engineering role.</p></div>
+  </div>
+  <canvas id="flow" role="img" aria-label="Smoke streamlines flowing around a wing section. Air over the top arrives at the back before air underneath."></canvas>
+  <div class="ctl">
+    <label for="aoa">Angle of attack <input id="aoa" type="range" min="0" max="12" step="0.5" value="7"> <output id="deg" for="aoa">7°</output></label>
+    <span>Lift coefficient <b id="cl"></b></span>
+    <button id="pause" type="button">Pause</button>
+    <small>Calculated live: ideal flow around a Joukowski aerofoil, so no drag or stall. Watch the smoke over the top get there first.</small>
+  </div>
+</header>
+
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:14px}.jump a{line-height:44px;font-weight:600}
+.proj{border-top:2px solid var(--ink);padding-top:32px;margin-top:clamp(56px,8vw,104px)}
+.jump+.proj{margin-top:28px}
+.proj header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(28px,5vw,72px);align-items:start}
+.proj header p{margin:0}.proj h3{font-size:clamp(26px,3.3vw,38px)}
+.meta,.tools{color:var(--soft)}.meta{grid-column:1;grid-row:2}.lead{font-size:19px;line-height:1.5}
+.proj header .lead{grid-column:2;grid-row:1/3}.proj header .tools{grid-column:2}.tools b{color:var(--ink);margin-right:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(28px,5vw,72px);align-items:center;margin-top:clamp(32px,4.5vw,56px)}
+.row:nth-of-type(odd) figure{order:-1}
+h4{font-size:22px;line-height:1.2;font-stretch:112%;font-weight:700;margin:0 0 10px}.row p:last-child{margin:0}
+figure{margin:0}
+.slot,figure img{width:100%;aspect-ratio:3/2}
+.slot{background:var(--slot);border:1.5px dashed var(--soft);display:grid;place-content:center;text-align:center;padding:18px;font-size:15px;line-height:1.4;color:var(--soft)}
+.slot b{display:block;color:var(--ink);font-size:16px}
+figure img{display:block;object-fit:cover}
+figcaption{font-size:14.5px;color:var(--soft);padding-top:7px}
+@media(max-width:640px){.proj header,.row{grid-template-columns:minmax(0,1fr)}.proj header>*{grid-column:1!important;grid-row:auto!important}.row:nth-of-type(odd) figure{order:0}}
+</style>
+<main>
+<section class="band" id="projects"><div class="in">
+  <h2>Projects</h2>
+  <div class="jump"><a href="#gust-generator">Gust generator</a><a href="#wind-turbine">Wind turbine blade</a><a href="#rocket-tvc">Rocket thrust vectoring</a><a href="#retrieval-robot">Retrieval robot</a></div>
+  <article class="proj" id="gust-generator">
+    <header><h3>Wind tunnel gust generator for drone testing</h3><p class="meta">MSc project, Queen Mary. In progress, with the design due by April 2027.</p><p class="lead">Drones meet sudden gusts, but a standard wind tunnel blows steady air. I'm designing the section that turns an existing tunnel into one that makes sharp-edged gusts, so researchers can see how a drone reacts when the wind changes in an instant.</p><p class="tools"><b>Tools</b> CAD, boundary-layer analysis, manufacturing drawings</p></header>
+    <div class="row">
+      <div><h4>The transition section</h4><p>This is the new part of the tunnel, and the part that creates the gust. I developed the CAD models for adding it to the existing tunnel, so the design has to work around what is already there.</p><p>I compared alternative designs on one main question: which keeps the edge of the gust sharpest?</p></div>
+      <figure id="img-gust-1"><div class="slot"><b>Transition section CAD</b>Render, landscape</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>From sketch to workshop</h4><p>I used concept sketches to work through different layouts alongside the CAD. I'm now preparing the manufacturing drawings, which is where every part has to be something a workshop can actually make and assemble.</p></div>
+      <figure id="img-gust-2"><div class="slot"><b>Concept sketches</b>Photo or scan</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>Measuring the gust</h4><p>Air slows down close to the tunnel walls and forms a boundary layer, which can blur the edge of a gust. I analysed how it behaves inside the tunnel so the design could account for it.</p><p>Once the rig is installed, the plan is to move a probe through the gust and measure how strong and how sharp it really is.</p></div>
+      <figure id="img-gust-3"><div class="slot"><b>The wind tunnel</b>Photo of the test section</div></figure>
+    </div>
+  </article>
+
+  <article class="proj" id="wind-turbine">
+    <header><h3>Wind turbine blade optimisation</h3><p class="meta">Bachelor's dissertation, Brunel University of London</p><p class="lead">Wind is not uniform across a turbine's rotor, yet simple designs often assume it is. I optimised a horizontal-axis blade for maximum power, then tested how it performs when the wind is uneven.</p><p class="tools"><b>Tools</b> XFLR5, MATLAB, blade element momentum theory</p></header>
+    <div class="row">
+      <div><h4>Choosing how the blade meets the air</h4><p>A turbine blade works like a rotating wing, so its performance starts with the aerofoil. I used XFLR5 to evaluate lift, drag and pressure across the Reynolds numbers the blade would see.</p></div>
+      <figure id="img-turbine-2"><div class="slot"><b>Aerofoil polars</b>Lift and drag from XFLR5</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>Shaping the blade</h4><p>I fed those results into a blade element momentum model in MATLAB. The method splits the blade into short sections, works out the forces on each one and adds them up, which let me optimise the blade's complex geometry for power.</p></div>
+      <figure id="img-turbine-1"><div class="slot"><b>Optimised blade geometry</b>3D model or chord and twist plot</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>Testing it in uneven wind</h4><p>The power coefficient, Cp, is the share of the wind's energy that the turbine captures. I applied a parabolic wind profile to the model to assess what non-uniform wind does to it, rather than only reporting the ideal case.</p></div>
+      <figure id="img-turbine-4"><div class="slot"><b>Power coefficient results</b>Cp plot, uniform against parabolic wind</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>Presenting the work</h4><p>The Academic Committee selected this dissertation for the Brunel Engineers Plus Showcase, which recognises outstanding final-year engineering. I presented the research there.</p></div>
+      <figure id="img-turbine-3"><div class="slot"><b>Showcase photo</b>You presenting, if you have one</div></figure>
+    </div>
+  </article>
+
+  <article class="proj" id="rocket-tvc">
+    <header><h3>Thrust vector control for a rocket</h3><p class="meta">Design, build and simulation. In progress.</p><p class="lead">A rocket can steer by tilting its thrust instead of relying on fins. I'm building a 3D-printed thrust vector control system, along with the simulator and controller that decide how far to tilt it, and when.</p><p class="tools"><b>Tools</b> 3D printing, Python, PID control, adaptive gain scheduling</p></header>
+    <div class="row">
+      <div><h4>The hardware</h4><p>This is the hands-on side of the project. I'm 3D printing the parts, which makes it quick to check a fit, change the design and print it again.</p><p>Real actuators take time to respond, so I'm including their dynamics in the simulation, together with thrust predictions.</p></div>
+      <figure id="img-tvc-2"><div class="slot"><b>3D-printed TVC hardware</b>Photo or CAD of the build</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>The simulator and controller</h4><p>I'm writing a flight dynamics simulator in Python to check that the control algorithms hold the rocket's attitude through each phase of ascent.</p><p>The controller is closed-loop PID with adaptive gain scheduling, so its response changes as the flight conditions do. The target is to hold attitude within 2°.</p></div>
+      <figure id="img-tvc-1"><div class="slot"><b>Simulator output</b>Attitude against time during ascent</div></figure>
+    </div>
+  </article>
+
+  <article class="proj" id="retrieval-robot">
+    <header><h3>Automated retrieval robot</h3><p class="meta">IMechE Design Challenge. Team leader, five members.</p><p class="lead">The brief was a robot that could scan an area on its own, find an object and bring it back to where it started. Ours did it, and we met every project deadline.</p><p class="tools"><b>Tools</b> AutoCAD, BS 8888 drawings, mBlock 5</p></header>
+    <div class="row">
+      <div><h4>Designing the structure</h4><p>I designed the robot's structure in AutoCAD, from the first version to the final one. Integrating parts between versions cut the assembly time, and the technical drawings followed the BS 8888 standard.</p></div>
+      <figure id="img-robot-1"><div class="slot"><b>CAD assembly</b>Or a technical drawing</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>Building it and leading the team</h4><p>I assembled the robot and configured it in mBlock 5. As team leader I ran weekly meetings, kept track of deliverables and brought people together to solve integration problems, ending with a working prototype.</p></div>
+      <figure id="img-robot-2"><div class="slot"><b>The finished robot</b>Photo, ideally mid-run</div></figure>
+    </div>
+  </article>
+</div></section>
+
+<style>
+.fs{background:var(--vis);color:var(--on);--ink:#15171a;--soft:#3c4024;--line:#15171a55;--slot:#f3f69a;--link:#15171a}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px;margin:36px 0}
+.nums b{display:block;font-size:clamp(44px,7.5vw,88px);line-height:1;font-weight:800;font-stretch:118%}
+.nums span{display:block;max-width:26ch;margin-top:8px}
+@media(max-width:560px){.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band fs" id="formula-student"><div class="in">
+  <h2>Formula Student</h2>
+  <p style="margin-top:12px">Aerodynamics and structures, Brunel University London, January 2024 to May 2026</p>
+  <div class="nums">
+    <div><b>9%</b><span>better vehicle efficiency, which our aerodynamic work contributed to</span></div>
+    <div><b>8+</b><span>design iterations I helped analyse in CFD</span></div>
+    <div><b>2+ hrs</b><span>saved on workshop setup every session</span></div>
+  </div>
+  <div class="rows">
+    <div class="row">
+      <div><h4>Working on the car</h4><p>Formula Student teams design, build and compete with a single-seat race car. I worked across aerodynamics and structures in a multidisciplinary team, where a change to one part usually affects someone else's.</p></div>
+      <figure id="img-fs-1"><div class="slot"><b>The car</b>Track or workshop photo</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>Nose and chassis aerodynamics</h4><p>I helped optimise the nose and chassis surfaces using ANSYS and SolidWorks, reducing the drag coefficient. Across the iterations I picked out pressure patterns that informed the fabrication team's decisions in design reviews.</p></div>
+      <figure id="img-fs-2"><div class="slot"><b>Nose CFD</b>Pressure plot, plus the mesh if you can</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>Checking parts survive the race</h4><p>A light aerodynamic part is no use if it fails on track. I ran FEA in Abaqus on aerodynamic components under race loads to validate their strength and support the specification of load-bearing sections.</p></div>
+      <figure id="img-fs-3"><div class="slot"><b>Abaqus FEA</b>Stress plot of an aero part</div></figure>
+    </div>
+    <div class="row">
+      <div><h4>In the workshop</h4><p>I also reorganised the workshop and how we worked in it, which shortened fabrication setup and gave the team more of each session to build.</p></div>
+      <figure id="img-fs-4"><div class="slot"><b>Team or build photo</b>You working on the car</div></figure>
+    </div>
+  </div>
+</div></section>
+
+<style>
+dl{margin:32px 0 0}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:4px 48px;padding:18px 0;border-top:1px solid var(--line)}
+dt{font-weight:700;font-size:18px}dd{margin:0;max-width:70ch}
+.bg h3{margin:48px 0 0}.bg dl{margin-top:18px}
+@media(max-width:600px){dl div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="skills"><div class="in">
+  <h2>Skills</h2>
+  <dl>
+    <div><dt>Aerodynamics and CFD</dt><dd>ANSYS, XFLR5, blade element momentum modelling</dd></div>
+    <div><dt>CAD and drawings</dt><dd>SolidWorks, Fusion 360, Onshape and AutoCAD, with a focus on design for manufacture</dd></div>
+    <div><dt>Structures</dt><dd>FEA in Abaqus</dd></div>
+    <div><dt>Programming and data</dt><dd>Python, MATLAB and Excel for modelling, statistics and graphing</dd></div>
+    <div><dt>Workshop</dt><dd>3D printing and assembling prototypes, basic mechanical maintenance</dd></div>
+    <div><dt>Languages</dt><dd>English, Italian, Urdu, Hindi and Punjabi</dd></div>
+  </dl>
+</div></section>
+
+<section class="band bg" id="background" style="padding-top:0"><div class="in">
+  <h2>Background</h2>
+  <h3>Education</h3>
+  <dl>
+    <div><dt>Sep 2026 to now</dt><dd><b>MSc Advanced Aerospace Engineering</b><br>Queen Mary University of London</dd></div>
+    <div><dt>Sep 2023 to Sep 2026</dt><dd><b>BEng Aerospace Engineering</b><br>Brunel University of London</dd></div>
+  </dl>
+  <h3>Other work</h3>
+  <dl>
+    <div><dt>Oct 2023 to now</dt><dd><b>Sales assistant, Lacoste</b><br>Kept up alongside both degrees. Exceeded sales targets, and cut stock-outs by 20% through inventory management.</dd></div>
+    <div><dt>Sep 2023</dt><dd><b>Salesman, Benchmark Advertisement</b><br>Engaged 50+ potential customers with 25% higher conversion, and kept records of 150+ interactions.</dd></div>
+    <div><dt>Oct 2021 to Jul 2022</dt><dd><b>Student ambassador, Loxford School</b><br>Tutored students one to one, adapting to each of them, with a 30% improvement in grades.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<style>
+.end{background:#15171a;color:#f1f2ee;--link:#e6ec2f}
+.mail{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin:24px 0 40px}
+.mail a{font-size:clamp(19px,3.4vw,34px);font-weight:700;overflow-wrap:anywhere}
+.mail button{min-height:44px;padding:0 20px;background:#e6ec2f;color:#15171a;border:0;font-weight:700}
+.end :focus-visible{outline-color:#fff}
+</style>
+<footer class="band end" id="contact"><div class="in">
+  <h2>Get in touch</h2>
+  <p style="margin-top:14px">I'm based in London and happy to talk through any of this work.</p>
+  <div class="mail"><a href="mailto:haramworkplace@gmail.com">haramworkplace@gmail.com</a><button id="copy" type="button">Copy email</button></div>
+  <a href="#top">Back to top</a>
+</div></footer>
+
+<script>
+{
+/* Ideal flow past a Joukowski aerofoil. Circle in the zeta plane, z = zeta + 1/zeta, Kutta condition at the trailing edge. */
+const cv=document.getElementById('flow'),g=cv.getContext('2d'),aoa=document.getElementById('aoa');
+const mx=-.11,my=.13,R=Math.hypot(1-mx,my),beta=Math.asin(my/R);
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],div=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const map=q=>{const i=div([1,0],q);return[q[0]+i[0],q[1]+i[1]]};
+let al=0,lines=[],body=[],W=0,H=0,S=1,t=0,last=0,run=!still.matches,seen=true;
+const vel=q=>{const s=[q[0]-mx,q[1]-my],k=div([R*R*Math.cos(al),R*R*Math.sin(al)],mul(s,s)),v=div([0,2*R*Math.sin(al+beta)],s);return[Math.cos(al)-k[0]+v[0],-Math.sin(al)-k[1]+v[1]]};
+const dir=q=>{const w=vel(q),m=Math.hypot(w[0],w[1])||1e-9;return[w[0]/m,-w[1]/m]};
+const rot=z=>mul(z,[Math.cos(al),-Math.sin(al)]);
+function solve(){
+  al=aoa.value*Math.PI/180;lines=[];body=[];
+  for(let i=0;i<=160;i++){const a=i/160*2*Math.PI;body.push(rot(map([mx+R*Math.cos(a),my+R*Math.sin(a)])))}
+  const xs=body.map(p=>p[0]),chord=Math.max(...xs)-Math.min(...xs);
+  document.getElementById('cl').textContent=(8*Math.PI*R*Math.sin(al+beta)/(chord/Math.cos(al))).toFixed(2);
+  document.getElementById('deg').textContent=aoa.value+'°';
+  const h=.045,X=Math.max(3,W/S/2)+.6;
+  for(let y=-4.2;y<=3.4;y+=.23){
+    let q=mul([-X-1.5,y],[Math.cos(al),Math.sin(al)]),T=0,pz=rot(map(q)),L=[[pz[0],pz[1],0]];
+    for(let i=0;i<900&&pz[0]<X;i++){
+      const a=dir(q),b=dir([q[0]+a[0]*h/2,q[1]+a[1]*h/2]);q=[q[0]+b[0]*h,q[1]+b[1]*h];
+      if(Math.hypot(q[0]-mx,q[1]-my)<R*1.0005)break;
+      const z=rot(map(q)),w=vel(q),d=div([1,0],mul(q,q)),sp=Math.hypot(...w)/Math.max(.05,Math.hypot(1-d[0],d[1]));
+      T+=Math.hypot(z[0]-pz[0],z[1]-pz[1])/Math.max(.08,sp);pz=z;L.push([z[0],z[1],T]);
+    }
+    lines.push(L);
+  }
+}
+const px=p=>[W/2+p[0]*S,H*.53-p[1]*S];
+function draw(){
+  g.clearRect(0,0,W,H);g.lineJoin='round';
+  g.strokeStyle='rgba(21,23,26,.34)';g.lineWidth=1.3;
+  for(const L of lines){g.beginPath();L.forEach((p,i)=>{const a=px(p);i?g.lineTo(...a):g.moveTo(...a)});g.stroke()}
+  g.strokeStyle='#15171a';g.lineWidth=Math.max(3,S*.045);g.lineCap='round';
+  const gap=1.5,len=.42;
+  for(const L of lines){const end=L[L.length-1][2];let i=0;
+    for(let s=(t%gap)-len;s<end;s+=gap){g.beginPath();let on=false;
+      while(i<L.length&&L[i][2]<s)i++;
+      for(;i<L.length&&L[i][2]<=s+len;i++){const a=px(L[i]);on?g.lineTo(...a):g.moveTo(...a);on=true}
+      g.stroke()}}
+  g.fillStyle='#15171a';g.beginPath();body.forEach((p,i)=>{const a=px(p);i?g.lineTo(...a):g.moveTo(...a)});g.fill();
+}
+function size(){const r=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);S=Math.min(H/3.5,W/5);solve();draw()}
+function tick(n){const d=Math.min(.05,(n-last)/1000);last=n;if(run&&seen){t+=d*1.1;draw()}requestAnimationFrame(tick)}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(cv);
+aoa.addEventListener('input',()=>{solve();draw()});
+const pb=document.getElementById('pause');const lab=()=>{pb.textContent=run?'Pause':'Play'};lab();
+pb.addEventListener('click',()=>{run=!run;lab()});
+size();requestAnimationFrame(tick);
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('haramworkplace@gmail.com');cp.textContent='Copied'}catch{cp.textContent='Select the address to copy'}setTimeout(()=>{cp.textContent='Copy email'},2500)});
+}
+</script>
+</body>
+</html>
